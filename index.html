@@ -183,6 +183,28 @@
     }
     .search:focus { border-color: var(--gold-dim); }
 
+    .filter-toggles {
+      display: flex;
+      justify-content: flex-end;
+      margin: 8px 0 0;
+    }
+    .btn-dog {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font-weight: 650;
+      font-size: 0.9rem;
+    }
+    .btn-dog[aria-pressed="true"] {
+      background: rgba(87, 116, 70, 0.16);
+      border-color: rgba(87, 116, 70, 0.45);
+      color: #3f5a32;
+    }
+    .btn-dog:active { filter: brightness(0.97); }
+
     .filters {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -721,6 +743,7 @@
       letter-spacing: 0.04em;
       margin-bottom: 2px;
     }
+        .detail-row a { color: #4d6b3c; text-decoration: underline; }
     .detail-row .val {
       font-size: 0.95rem;
       color: var(--ink);
@@ -778,6 +801,10 @@
       background: rgba(180, 83, 9, 0.12);
       border-color: var(--gold);
       color: #b45309;
+    }
+    .badge.dog {
+      background: rgba(87, 116, 70, 0.14);
+      color: #4d6b3c;
     }
     .badge.revisit-flag {
       background: rgba(180, 83, 9, 0.12);
@@ -937,6 +964,10 @@
     </div>
 
     <input class="search" id="search" type="search" placeholder="搜尋店名、區域、料理、推薦菜或筆記" enterkeyhint="search" autocomplete="off">
+
+    <div class="filter-toggles">
+      <button type="button" class="btn-dog" id="btnDogFilter" aria-pressed="false" aria-label="只看可帶狗的餐廳">🐶 狗狗</button>
+    </div>
 
     <div class="filters">
       <label>區域
@@ -1104,7 +1135,7 @@
     var STORAGE_KEY = "food-hunter-v1";
     var HINT_KEY = "food-hunter-install-hint-dismissed";
     var DATA_VERSION = 4;
-    var SEED_VERSION = 6;
+    var SEED_VERSION = 7;
     var MICHELIN = ["無", "必比登", "米其林一星", "二星", "三星"];
     var MICHELIN_LABELS = { "無": "無", "必比登": "必比登", "米其林一星": "一星", "二星": "二星", "三星": "三星" };
     var STARRED = { "必比登": 1, "米其林一星": 1, "二星": 1, "三星": 1 };
@@ -1190,7 +1221,23 @@
       { id: "seed-noisette", since: 6, name: "Noisette", area: "Yen Akat", cuisine: "法式 bistro", dishes: "64°C 溫泉蛋配 Bayonne 火腿與 Comté (B450)；琴酒醃鱒魚 gravlax (B720)；慢煮鮟鱇魚佐 Armoricaine 醬 (B720)", michelin: "無", status: "推薦", rating: 0, notes: "BK Magazine 2026 年 9 月介紹的新法式 bistro，前 Sühring 外場主管與飯店主廚合開，有單點菜單，週一休。", maps: "https://www.google.com/maps/search/?api=1&query=Noisette%20Galleria%20Yen%20Akat%20Bangkok", photo: "img/r/seed-noisette.webp", gRating: 4.9, gCount: 49, gRatingDate: "2026-11-22", lat: 13.7126017, lng: 100.5449233, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-namsu-shan", since: 6, name: "Namsu Shan Izakaya", area: "Phra Khanong / Khlong Toei", cuisine: "撣族菜 × 日式居酒屋", dishes: "Pink Peanut Tofu；雲南香料烤鱸魚；魚露起司蛋糕", michelin: "無", status: "推薦", rating: 0, notes: "BK Top Tables 2026 十大新餐廳之一，撣邦發酵香料風味配日式串燒與大量清酒，每天 17:00 開到凌晨 1 點。", maps: "https://www.google.com/maps/search/?api=1&query=Namsu%20Shan%20Izakaya%206%20Soi%20Sangchai%20Bangkok", photo: "img/r/seed-namsu-shan.webp", gRating: 4.8, gCount: 101, gRatingDate: "2026-11-22", lat: 13.7217613, lng: 100.5783267, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-kizaru", since: 6, name: "Kizaru", area: "Bang Rak / Surawong", cuisine: "日式居酒屋", dishes: "火焰扇貝 Fire Scallop (B650)；Hamachi 刺身 (B480)；和牛竹筒蒸飯 (B780)", michelin: "無", status: "推薦", rating: 0, notes: "Time Out 2026 年 9 月推薦的新開東京後巷風居酒屋，仙台出身主廚 Shun Sato 掌廚，有少見的生酒，每天 17:30–23:00。", maps: "https://www.google.com/maps/search/?api=1&query=Kizaru%20Montien%20Mall%20Surawong%20Bangkok", photo: "img/r/seed-kizaru.webp", gRating: 4.9, gCount: 100, gRatingDate: "2026-11-22", lat: 13.7301166, lng: 100.5317309, createdAt: "2026-11-22T12:00:00+07:00" },
-      { id: "seed-sunbi-kkoma", since: 6, name: "Sunbi Kkoma Kimbap", area: "Charoen Krung", cuisine: "韓式街頭小吃", dishes: "迷你紫菜包飯（鮪魚／辣魷魚／炸蝦）；辣炒年糕；拉麵", michelin: "無", status: "推薦", rating: 0, notes: "Time Out 介紹的韓國迷你紫菜包飯店，料多飯少、一口一個，適合在石龍軍路散步時輕鬆吃，11:00–20:00（週日 9 點開）。", maps: "https://www.google.com/maps/search/?api=1&query=Sunbi%20Kkoma%20Kimbap%20Charoen%20Krung%2038%20Bangkok", photo: "img/r/seed-sunbi-kkoma.webp", gRating: 4.9, gCount: 207, gRatingDate: "2026-11-22", lat: 13.7242704, lng: 100.5160195, createdAt: "2026-11-22T12:00:00+07:00" }
+      { id: "seed-sunbi-kkoma", since: 6, name: "Sunbi Kkoma Kimbap", area: "Charoen Krung", cuisine: "韓式街頭小吃", dishes: "迷你紫菜包飯（鮪魚／辣魷魚／炸蝦）；辣炒年糕；拉麵", michelin: "無", status: "推薦", rating: 0, notes: "Time Out 介紹的韓國迷你紫菜包飯店，料多飯少、一口一個，適合在石龍軍路散步時輕鬆吃，11:00–20:00（週日 9 點開）。", maps: "https://www.google.com/maps/search/?api=1&query=Sunbi%20Kkoma%20Kimbap%20Charoen%20Krung%2038%20Bangkok", photo: "img/r/seed-sunbi-kkoma.webp", gRating: 4.9, gCount: 207, gRatingDate: "2026-11-22", lat: 13.7242704, lng: 100.5160195, createdAt: "2026-11-22T12:00:00+07:00" },
+      { id: "seed-rabeang-rimnum", since: 7, name: "Rabeang Rimnum（ระเบียงริมน้ำ）", area: "Phra Pradaeng / Song Khanong (Samut Prakan)", cuisine: "泰式河畔", dishes: "แกงส้มไข่ชะอมใส่กุ้ง；ปลากะพงทอดน้ำปลา；ยำถั่วพู", michelin: "無", priceMin: 250, priceMax: 500, status: "推薦", rating: 0, notes: "開業30多年的昭披耶河畔老牌泰菜館，就在普密蓬大橋下看橋景，標榜現煮不加味精，從家裡過去很近。", maps: "https://www.google.com/maps/search/?api=1&query=Rabeang%20Rimnum%20Restaurant%20Phra%20Pradaeng%20Samut%20Prakan", gRating: 4.4, gCount: 1070, gRatingDate: "2026-11-29", lat: 13.6614992, lng: 100.5373875, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-baan-makham", since: 7, name: "Baan Makham Bang Nam Pueng（บ้านมะขาม บางน้ำผึ้ง）", area: "Phra Pradaeng / Bang Krachao (Samut Prakan)", cuisine: "泰式家常／咖啡廳", dishes: "น้ำพริกมะขามไข่เค็มผักสด；แกงเขียวหวานไก่กับโรตี；ข้าวผัดปลาสลิด", michelin: "無", priceMin: 150, priceMax: 300, status: "推薦", rating: 0, notes: "挽卡橋綠肺裡的木屋花園餐廳，用當地食材做傳統泰式家常菜，週末騎單車逛挽南蓬水上市場順路吃午餐最適合。", maps: "https://www.google.com/maps/search/?api=1&query=Baan%20Makham%20Bang%20Nam%20Pueng%20Phra%20Pradaeng", photo: "img/r/seed-baan-makham.webp", gRating: 4.5, gCount: 170, gRatingDate: "2026-11-29", lat: 13.6786999, lng: 100.5832804, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-bangkok-tree-house", since: 7, name: "Bangkok Tree House (Restaurant & Cafe)（บางกอก ทรี เฮาส์）", area: "Phra Pradaeng / Bang Krachao (Samut Prakan)", cuisine: "咖啡廳／泰西融合", dishes: "Spicy minced duck with crispy spring rolls；Winged-bean salad；Orange mandarin cake", michelin: "無", status: "推薦", rating: 0, notes: "Telegraph 介紹過的挽卡橋生態樹屋旅館附設餐廳咖啡，坐在林間吃泰菜與蛋糕，車子進不去要騎車或走進去，很有度假感。", maps: "https://www.google.com/maps/search/?api=1&query=Bangkok%20Tree%20House%20Bang%20Nam%20Phueng%20Phra%20Pradaeng", photo: "img/r/seed-bangkok-tree-house.webp", gRating: 4.0, gCount: 1480, gRatingDate: "2026-11-29", lat: 13.68043, lng: 100.585062, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-kamkinsuk", since: 7, name: "Kamkinsuk（กำกิ๋นสุก）", area: "Huai Khwang", cuisine: "北泰", dishes: "Rice noodles in clear soup with fingerroot & pork broth；Spicy herb dip (น้ำพริก)", michelin: "必比登", status: "推薦", rating: 0, notes: "2027 年新入選必比登的北泰家庭菜，用帕府（Phrae）家傳食譜，像在朋友家吃飯，一個人也適合；週二休。", maps: "https://www.google.com/maps/search/?api=1&query=Kamkinsuk%202469%2F7%20New%20Phetchaburi%20Road%20Bangkok", photo: "img/r/seed-kamkinsuk.webp", gRating: 4.8, gCount: 297, gRatingDate: "2026-11-29", lat: 13.7429545, lng: 100.5942569, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-krobnok-yangrak", since: 7, name: "Krobnok by Yangrak（กรอบนอก บาย ย่างแรก）", area: "Bang Rak / Decho", cuisine: "泰式創意／油炸", dishes: "Spicy squid & avocado salad；Crab curry salad with hash brown；Crispy pork belly", michelin: "無", status: "推薦", rating: 0, notes: "必比登炭烤名店 Aunglo 團隊 10 月新開的姊妹店，主打「泰式創意油炸料理」，Time Out 與 BKK News 都報導過；週二休。", maps: "https://www.google.com/maps/search/?api=1&query=Krobnok%20by%20Yangrak%20Decho%20Road%20Bangkok", gRating: 4.7, gCount: 27, gRatingDate: "2026-11-29", lat: 13.7259034, lng: 100.5255535, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-masakaya", since: 7, name: "MASAKAYA+", area: "Ratchaprasong / Erawan", cuisine: "日式小盤", dishes: "Masa fish burger；Japanese black abalone steamed with kombu；Uni cheese pasta with truffle", michelin: "無", status: "推薦", rating: 0, notes: "曾在東京銀座鮨一、新加坡 Shoukouwa 拿星的 Chef Masa 開的單點日式小盤吧台，Time Out 11 月剛介紹；週二至週日 17:30–22:30。", maps: "https://www.google.com/maps/search/?api=1&query=MASAKAYA%2B%20Erawan%20Bangkok", photo: "img/r/seed-masakaya.webp", gRating: 5.0, gCount: 30, gRatingDate: "2026-11-29", lat: 13.7442347, lng: 100.5409103, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-anju", since: 7, name: "ANJU Korean Rooftop Restaurant & Bar", area: "Langsuan", cuisine: "韓式", dishes: "Mala chilli garlic chicken；Beef oyster blade jeon；Kimchi fish cake udon", michelin: "無", status: "推薦", rating: 0, notes: "31 樓頂樓韓式炭火料理，可單點，韓籍主廚 YoungDae Shim 的煎餅和炭烤菜配夜景，每天 17:00 開到凌晨 2 點。", maps: "https://www.google.com/maps/search/?api=1&query=ANJU%20Korean%20Rooftop%20Sindhorn%20Midtown%20Langsuan%20Bangkok", photo: "img/r/seed-anju.webp", gRating: 4.7, gCount: 464, gRatingDate: "2026-11-29", lat: 13.7414691, lng: 100.5428744, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-smor-studio", since: 7, name: "Smør Studio（สมอร์ สตูดิโอ）", area: "Phrom Phong", cuisine: "北歐／西式", dishes: "Grilled dry-aged seabass；Duck confit brioche；Sunchoke & duck egg", michelin: "無", priceMin: 1000, priceMax: 2000, status: "推薦", rating: 0, notes: "曼谷少見的北歐料理，擅長發酵、煙燻，Friday Bangkok 推薦的炭火乾式熟成鱸魚是招牌，有單點菜單；週二休。", maps: "https://www.google.com/maps/search/?api=1&query=Sm%C3%B8r%20Studio%20Attha%20Kawi%201%20Khlong%20Tan%20Bangkok", photo: "img/r/seed-smor-studio.webp", gRating: 4.8, gCount: 157, gRatingDate: "2026-11-29", lat: 13.7216896, lng: 100.5691802, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-blimey", since: 7, name: "Blimey", area: "Sukhumvit 26 / Chapter Market", cuisine: "英式／西式", dishes: "Sunday Best Yorkshire pudding wrap (B249)；Full Monty wrap；Mini Yorkshire puddings with custard", michelin: "無", priceMin: 250, priceMax: 400, status: "推薦", rating: 0, notes: "BK Magazine 11 月介紹的新店，泰國第一家把英式週日烤肉包進巨型約克郡布丁的捲餅店，便宜好玩，Chapter Market 也值得逛。", maps: "https://www.google.com/maps/search/?api=1&query=Blimey%20Chapter%20Market%20Sukhumvit%2026%20Bangkok", photo: "img/r/seed-blimey.webp", gRating: 5.0, gCount: 10, gRatingDate: "2026-11-29", lat: 13.7265691, lng: 100.5698573, createdAt: "2026-11-29T12:00:00+07:00" },
+      { id: "seed-raydus", since: 7, name: "Raydus Cafe & Bar（เรย์ดัส）", area: "Samut Prakan / Bang Phli (King Kaew)", cuisine: "咖啡廳／西式", dishes: "Biscoff Caramel Salted Egg (฿220)；Classic Margherita Pizza (฿390)；Smoked Salmon Dill Pizza (฿480)", michelin: "無", priceMin: 220, priceMax: 520, status: "推薦", rating: 0, notes: "北欖府 Bang Phli、靠近蘇瓦納普機場的飯店咖啡酒吧，官方明確歡迎帶狗，可牽繩進入室內冷氣區，從早咖啡到晚上調酒都能跟狗一起坐。", maps: "https://www.google.com/maps/search/?api=1&query=Raydus%20Cafe%20Bar%2099%20Kingkaew%20Rd%20Rachathewa%20Bang%20Phli%20Samut%20Prakan", photo: "img/r/seed-raydus.webp", gRating: 4.9, gCount: 507, gRatingDate: "2026-11-29", lat: 13.6900112, lng: 100.729221, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "可牽繩進入室內冷氣用餐區，不需推車；小型犬也可放推車或提袋。無狗菜單。室內與戶外座位皆有，另有寵物如廁草地。每日咖啡時段 08:00–17:00、酒吧 17:00–24:00。", dog_policy_source: "https://pupcities.com/directory/dog-friendly-cafe-suvarnabhumi/" },
+      { id: "seed-horme-bangna", since: 7, name: "Horme Cafe Bangna（หอมคาเฟ่）", area: "Samut Prakan / Bang Phli (Mega Bangna)", cuisine: "咖啡廳／烘焙", dishes: "Almond croissant；Canele；Americano", michelin: "無", priceMin: 101, priceMax: 250, status: "推薦", rating: 0, notes: "Mega Bangna 對面的大型花園咖啡廳，現烤可頌與可麗露很受歡迎，戶外草地可帶狗散步野餐，不用進商場、也不用推車。", maps: "https://www.google.com/maps/search/?api=1&query=Horme%20Cafe%20Bangna%20289%20Moo%2013%20Bang%20Kaeo%20Bang%20Phli%20Samut%20Prakan", photo: "img/r/seed-horme-bangna.webp", gRating: 4.5, gCount: 755, gRatingDate: "2026-11-29", lat: 13.6579166, lng: 100.668526, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "戶外花園與野餐區可帶狗、不需推車；Petmap 與訪客評論寫室內冷氣區不開放。PetHub 2026年8月寫室內外皆可、接受 XS 到 L，出發前建議向店家確認。每日 07:00–20:00。", dog_policy_source: "https://www.petmap.co/place/hormecafeofficial/" },
+      { id: "seed-bitterro", since: 7, name: "Bitterro Café", area: "Samut Prakan / Samrong Nuea", cuisine: "咖啡廳", dishes: "Es-Yen；Bitterro Dirty；Honey toast (house shokupan)", michelin: "無", status: "推薦", rating: 0, notes: "就在北欖府สำโรง的北歐風花園咖啡廳，用泰國咖啡豆，近期訪客寫狗可以直接進冷氣室內坐，不必在外面等。", maps: "https://www.google.com/maps/search/?api=1&query=Bitterro%20Cafe%20516%2F87%20Soi%20Dan%20Samrong%2028%20Samrong%20Nuea%20Samut%20Prakan", photo: "img/r/seed-bitterro.webp", gRating: 4.7, gCount: 407, gRatingDate: "2026-11-29", lat: 13.638793, lng: 100.6245757, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "可帶寵物入內；近期訪客寫狗可進入室內冷氣座位，不需在戶外等候，也不需推車。每日約 09:00–18:00。", dog_policy_source: "https://www.lemon8-app.com/poi/22535797107562493?region=th" },
+      { id: "seed-gooseberry-paknam", since: 7, name: "Gooseberry Coffee Paknam（กูสเบอร์รี่คอฟฟี่）", area: "Samut Prakan / Pak Nam", cuisine: "咖啡廳", dishes: "Iced cappuccino；Santa Berry；Almond croissant", michelin: "無", priceMin: 101, priceMax: 250, status: "推薦", rating: 0, notes: "BTS ปากน้ำ 附近的黑白調專門咖啡店，有 slow bar 和自製貝果、可頌，專文寫可帶狗進冷氣室內一起坐。", maps: "https://www.google.com/maps/search/?api=1&query=Gooseberry%20Coffee%20Paknam%2096%2F6%20Narai%20Prap%20Suk%20Pak%20Nam%20Samut%20Prakan", photo: "img/r/seed-gooseberry-paknam.webp", gRating: 4.5, gCount: 288, gRatingDate: "2026-11-29", lat: 13.5952704, lng: 100.6004621, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "2025年11月專文寫此ปากน้ำ分店可帶狗進入冷氣室內座位，不需推車。Wongnai 官方頁未標示寵物友善，出發前建議向店家確認（065-054-9698）。週一至週五 07:00–19:00，週末 08:00–19:00。", dog_policy_source: "https://www.lemon8-app.com/experience/gooseberry-coffee-paknam?region=th" },
+      { id: "seed-brewdog-ploenchit", since: 7, name: "BrewDog Ploenchit", area: "Ploenchit", cuisine: "西式／精釀啤酒", dishes: "Flat Iron steak (฿270/฿350)；Patriot burger (฿350)；BrewDog Fish & Chips (฿650)", michelin: "無", priceMin: 270, priceMax: 650, status: "推薦", rating: 0, notes: "官方寫明室內每一桌都歡迎帶狗，不限體型、無入場費，可牽繩坐在旁邊吃漢堡、牛排或披薩，是曼谷少見真正超級寵物友善的餐廳。", maps: "https://www.google.com/maps/search/?api=1&query=BrewDog%20Ploenchit%20Canvas%20Building%20Phloen%20Chit%20Road%20Bangkok", photo: "img/r/seed-brewdog-ploenchit.webp", gRating: 4.6, gCount: 1403, gRatingDate: "2026-11-29", lat: 13.7434036, lng: 100.5462665, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "可牽繩進入室內，每一桌都歡迎狗，不需推車；大型犬也可，無入場費，可向店員要水碗與狗零食。請讓狗靠近桌子、勿擋走道。預訂時建議用 LINE 告知狗的數量與體型。每日中午起營業。", dog_policy_source: "https://brewdogbangkok.com/dog-friendly/" },
+      { id: "seed-the-deck-bangkok", since: 7, name: "The Deck Bangkok", area: "Sukhumvit 20", cuisine: "西式／國際料理", dishes: "The Deck Benedict (฿380)；Smoked Eggplant Katsu (฿390)；Black Angus Beef Ribeye (฿1,190)", michelin: "無", priceMin: 380, priceMax: 1190, status: "推薦", rating: 0, notes: "Asok 附近的花園餐廳，官方每天歡迎帶狗，表現好也可入室內，還有專屬寵物菜單與集點，適合帶自己的狗吃一頓完整的早午餐或晚餐。", maps: "https://www.google.com/maps/search/?api=1&query=The%20Deck%20Bangkok%2015%20Sukhumvit%20Soi%2020%20Bangkok", photo: "img/r/seed-the-deck-bangkok.webp", gRating: 4.8, gCount: 2118, gRatingDate: "2026-11-29", lat: 13.7321766, lng: 100.5639919, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "每天歡迎帶狗：花園與戶外區是主要座位，表現好的狗也可入室內，不需推車。有寵物菜單（例如雞肉花椰菜、蒸鮭魚、澳洲牛肉）與免費集點。提供水碗。每日約 07:30 開到午夜。", dog_policy_source: "https://thedeckbkk.com/pet-friendly/" },
+      { id: "seed-haps", since: 7, name: "haps – Brunch & More", area: "Sukhumvit 49 / Piman 49", cuisine: "早午餐／咖啡廳", dishes: "Grilled Chicken Massaman (฿380)；Nero Creamy “Kha” Seafood spaghetti (฿350)；Parma Ham Bruschetta (฿340)", michelin: "無", priceMin: 340, priceMax: 380, status: "推薦", rating: 0, notes: "Thonglor／Phrom Phong 的泰西融合早午餐店，Time Out 寫開店就是為了讓飼主能跟四隻腳的同伴一起放鬆，可牽繩入室內用餐。", maps: "https://www.google.com/maps/search/?api=1&query=haps%20Brunch%20%26%20More%2046%2F9%20Sukhumvit%2049%20Piman%2049%20Bangkok", photo: "img/r/seed-haps.webp", gRating: 4.7, gCount: 283, gRatingDate: "2026-11-29", lat: 13.7319918, lng: 100.5765323, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["狗狗"], dog_policy: "可牽繩進入室內用餐，不需推車；有來源寫全區寵物友善、不限體型，並有給狗的冰淇淋。週一至週五 07:00–17:00，週末 08:00–17:00。", dog_policy_source: "https://ourpetcircle.com/th/bangkok/community/dog-friendly-cafes" }
     ];
 
     var PAGE_SIZE = 6;
@@ -1344,6 +1391,11 @@
         if (!item.area && seed.area) patch.area = seed.area;
         if (!item.cuisine && seed.cuisine) patch.cuisine = seed.cuisine;
         if (!item.photo && seed.photo) patch.photo = seed.photo;
+        if ((!item.category_tags || !item.category_tags.length) && seed.category_tags && seed.category_tags.length) {
+          patch.category_tags = seed.category_tags.slice();
+        }
+        if (!item.dog_policy && seed.dog_policy) patch.dog_policy = seed.dog_policy;
+        if (!item.dog_policy_source && seed.dog_policy_source) patch.dog_policy_source = seed.dog_policy_source;
         if (!Object.keys(patch).length) return item;
         return normalizeItem(Object.assign({}, item, patch));
       });
@@ -1428,8 +1480,43 @@
         gRatingDate: String(r.gRatingDate || "").trim(),
         lat: parseCoord(r.lat, -90, 90),
         lng: parseCoord(r.lng, -180, 180),
-        createdAt: r.createdAt || new Date().toISOString()
+        createdAt: r.createdAt || new Date().toISOString(),
+        category_tags: normalizeTags(r.category_tags),
+        dog_policy: String(r.dog_policy || "").trim(),
+        dog_policy_source: String(r.dog_policy_source || "").trim()
       };
+    }
+
+    function normalizeTags(tags) {
+      if (!tags) return [];
+      if (typeof tags === "string") {
+        var one = tags.trim();
+        return one ? [one] : [];
+      }
+      if (!tags.length) return [];
+      var out = [];
+      var seen = {};
+      tags.forEach(function (t) {
+        var s = String(t || "").trim();
+        if (!s || seen[s]) return;
+        seen[s] = true;
+        out.push(s);
+      });
+      return out;
+    }
+
+    function hasCategory(r, tag) {
+      return normalizeTags(r && r.category_tags).indexOf(tag) >= 0;
+    }
+
+    function isDogFilterOn() {
+      var btn = $("btnDogFilter");
+      return !!(btn && btn.getAttribute("aria-pressed") === "true");
+    }
+
+    function setDogFilter(on) {
+      var btn = $("btnDogFilter");
+      if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
     }
 
     function saveItems(items) {
@@ -1440,6 +1527,8 @@
           if ((k === "gRating" || k === "gCount") && r[k] == null) return;
           if (k === "gRatingDate" && !r[k]) return;
           if ((k === "lat" || k === "lng") && r[k] == null) return;
+          if (k === "category_tags" && (!r[k] || !r[k].length)) return;
+          if ((k === "dog_policy" || k === "dog_policy_source") && !r[k]) return;
           out[k] = r[k];
         });
         return out;
@@ -1478,7 +1567,8 @@
         michelin: $("filterMichelin").value,
         budget: parseMoney($("filterBudget").value),
         sort: $("sortBy").value,
-        revisit: $("filterRevisit") ? $("filterRevisit").value : ""
+        revisit: $("filterRevisit") ? $("filterRevisit").value : "",
+        dog: isDogFilterOn()
       };
     }
 
@@ -1502,6 +1592,7 @@
         if (f.cuisine && r.cuisine !== f.cuisine) return false;
         if (f.status && r.status !== f.status) return false;
         if (f.revisit && !r.revisit) return false;
+        if (f.dog && !hasCategory(r, "狗狗")) return false;
         if (!matchesMichelin(r, f.michelin)) return false;
         if (!withinBudget(r, f.budget)) return false;
         if (f.q) {
@@ -1565,6 +1656,11 @@
     function revisitBadgeHtml(item) {
       if (!item || !item.revisit) return "";
       return '<span class="badge revisit-flag" title="還會回去" aria-label="還會回去">🔁</span>';
+    }
+
+    function dogBadgeHtml(item) {
+      if (!hasCategory(item, "狗狗")) return "";
+      return '<span class="badge dog" title="可帶狗" aria-label="可帶狗">可帶狗</span>';
     }
 
 
@@ -1768,6 +1864,7 @@
               "<h2>" + escapeHtml(r.name) + "</h2>" +
               '<div class="card-badges">' +
                 mich +
+                dogBadgeHtml(r) +
                 revisitBadgeHtml(r) +
                 '<span class="badge ' + badge + '">' + escapeHtml(r.status) + "</span>" +
               "</div>" +
@@ -1835,6 +1932,7 @@
         var cls = item.michelin === "必比登" ? "bib" : "star";
         badges += '<span class="badge ' + cls + '">' + escapeHtml(item.michelin) + "</span>";
       }
+      badges += dogBadgeHtml(item);
       badges += revisitBadgeHtml(item);
       badges += '<span class="badge ' + badge + '">' + escapeHtml(item.status || "") + "</span>";
       $("detailBadges").innerHTML = badges;
@@ -1862,6 +1960,21 @@
       addRow("人均", baht);
       addRow("推薦菜", item.dishes);
       addRow("筆記", item.notes);
+      if (item.dog_policy) addRow("帶狗規定", item.dog_policy);
+      else if (hasCategory(item, "狗狗")) addRow("帶狗規定", "可帶狗");
+      if (item.dog_policy_source) {
+        var src = item.dog_policy_source;
+        var srcHtml;
+        if (/^https?:\/\//i.test(src)) {
+          var host = "";
+          try { host = new URL(src).hostname.replace(/^www\./, ""); } catch (err) {}
+          srcHtml = '<a href="' + escapeHtml(src) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(host ? ("來源：" + host) : "來源") + "</a>";
+        } else {
+          srcHtml = escapeHtml(src);
+        }
+        rows.push('<div class="detail-row"><span class="lbl">規定來源</span><div class="val">' + srcHtml + "</div></div>");
+      }
       $("detailFields").innerHTML = rows.join("");
     }
 
@@ -2197,6 +2310,7 @@
       $("filterBudget").value = "";
       $("sortBy").value = "newest";
       if ($("filterRevisit")) $("filterRevisit").value = "";
+      setDogFilter(false);
       state.page = 1;
       render();
       window.scrollTo(0, 0);
@@ -2319,6 +2433,7 @@
             "<h2>" + escapeHtml(r.name) + "</h2>" +
             '<div class="card-badges">' +
               mich +
+              dogBadgeHtml(r) +
               revisitBadgeHtml(r) +
               '<span class="badge ' + badge + '">' + escapeHtml(r.status) + "</span>" +
             "</div>" +
@@ -2342,7 +2457,11 @@
     function drawNearby(resetAvoid) {
       if (resetAvoid) state.nearbyAvoid = [];
       var origin = state.nearbyFallback ? null : state.nearbyOrigin;
-      var picks = recommendNearby(state.items, origin, {
+      var nearbyPool = state.items;
+      if (isDogFilterOn()) {
+        nearbyPool = nearbyPool.filter(function (r) { return hasCategory(r, "狗狗"); });
+      }
+      var picks = recommendNearby(nearbyPool, origin, {
         count: 5,
         windowSize: 15,
         avoid: state.nearbyAvoid
@@ -2429,6 +2548,12 @@
     $("filterBudget").addEventListener("input", onFilterChange);
     $("sortBy").addEventListener("change", onFilterChange);
     $("filterRevisit").addEventListener("change", onFilterChange);
+    if ($("btnDogFilter")) {
+      $("btnDogFilter").addEventListener("click", function () {
+        setDogFilter(!isDogFilterOn());
+        onFilterChange();
+      });
+    }
     $("pager").addEventListener("click", function (e) {
       var btn = e.target.closest("button[data-page]");
       if (!btn || btn.disabled) return;
@@ -2605,7 +2730,10 @@
         gRatingDate: existing ? existing.gRatingDate : "",
         lat: existing ? existing.lat : null,
         lng: existing ? existing.lng : null,
-        createdAt: existing ? existing.createdAt : new Date().toISOString()
+        createdAt: existing ? existing.createdAt : new Date().toISOString(),
+        category_tags: existing ? existing.category_tags : [],
+        dog_policy: existing ? existing.dog_policy : "",
+        dog_policy_source: existing ? existing.dog_policy_source : ""
       });
       upsertItem(item);
       closeForm();
