@@ -1175,7 +1175,7 @@
     var STORAGE_KEY = "food-hunter-v1";
     var HINT_KEY = "food-hunter-install-hint-dismissed";
     var DATA_VERSION = 4;
-    var SEED_VERSION = 10;
+    var SEED_VERSION = 11;
     var MICHELIN = ["無", "必比登", "米其林一星", "二星", "三星"];
     var MICHELIN_LABELS = { "無": "無", "必比登": "必比登", "米其林一星": "一星", "二星": "二星", "三星": "三星" };
     var STARRED = { "必比登": 1, "米其林一星": 1, "二星": 1, "三星": 1 };
@@ -1196,7 +1196,6 @@
       { id: "seed-khua-kling", name: "Khua Kling Pak Sod（Thonglor 店）", area: "Thonglor", cuisine: "南泰料理", dishes: "南式乾咖哩絞豬肉（Khua Kling Moo Sab）；黃咖哩椰子嫩芽鱸魚", michelin: "無", priceMin: null, priceMax: null, status: "想去", rating: 0, notes: "Sukhumvit 53。口味正宗很辣。菜單價格另加服務費和 VAT。", maps: "https://www.google.com/maps/search/?api=1&query=Khua+Kling+Pak+Sod+Sukhumvit+53+Bangkok", photo: "img/r/seed-khua-kling.webp", gRating: 4.5, gCount: 1559, gRatingDate: "2026-11-13", lat: 13.7290461, lng: 100.5793108, createdAt: "2026-11-13T00:00:00+07:00" },
       { id: "seed-thien-duong", name: "Thien Duong", area: "Silom", cuisine: "越南菜", dishes: "蝦春捲；牛肉河粉；河內炒魚 chả cá Lã Vọng", michelin: "必比登", priceMin: 390, priceMax: 590, status: "想去", rating: 0, notes: "Sala Daeng 的 Baan Dusit Thani 百年老宅。人均取自官方一人午餐套餐（現價 ฿390，原價 ฿590）。晚餐建議先訂位。", maps: "https://www.google.com/maps/search/?api=1&query=Thien+Duong+Baan+Dusit+Thani+116+Saladaeng+Bangkok", photo: "img/r/seed-thien-duong.webp", gRating: 4.4, gCount: 478, gRatingDate: "2026-11-13", lat: 13.7270253, lng: 100.5360533, createdAt: "2026-11-13T00:00:00+07:00" },
       { id: "seed-tuang", name: "Tuang by Chef Yip", area: "Charoen Krung", cuisine: "港式點心", dishes: "蝦餃；腸粉；鹹蛋黃流沙包；芋頭角", michelin: "無", priceMin: null, priceMax: null, status: "想去", rating: 0, notes: "Charoen Krung 89。只開到 15:00，週一公休，週末要早到。", maps: "https://www.google.com/maps/search/?api=1&query=Tuang+Dim+Sum+Charoen+Krung+89+Bangkok", photo: "img/r/seed-tuang.webp", gRating: 4.3, gCount: 3955, gRatingDate: "2026-11-13", lat: 13.7050706, lng: 100.5059022, createdAt: "2026-11-13T00:00:00+07:00" },
-      { id: "seed-xin-bbq", since: 3, name: "XIN BBQ", area: "Suan Luang", cuisine: "", dishes: "", michelin: "無", priceMin: 200, priceMax: 400, status: "想去", rating: 0, notes: "Phatthanakan 25。公開資料不足，料理與人均待補。", maps: "https://www.google.com/maps/search/?api=1&query=XIN%20BBQ%201349%2F7%20Phatthanakan%2025%2C%20Suan%20Luang%2C%20Bangkok%2010250", gRating: 4.9, gCount: 248, gRatingDate: "2026-11-13", lat: 13.7407849, lng: 100.6163429, createdAt: "2026-11-13T02:30:00+07:00", category_tags: [], list: "To Eat" },
       { id: "seed-max-beef", since: 3, name: "Max Beef", area: "Bang Sue", cuisine: "日式燒肉", dishes: "桌邊炭烤牛肉（依重量點）；Barbecue buffet（約 ฿529）", michelin: "無", priceMin: 400, priceMax: 600, status: "想去", rating: 0, notes: "Pracha Rat Sai 2。日式燒肉，另有自助餐選項，也提供單點，不是只能吃到飽。", maps: "https://www.google.com/maps/search/?api=1&query=Max%20Beef%20166%2C%2048%20Pracha%20Rat%20Sai%202%20Rd%2C%20Khwaeng%20Bang%20Sue%2C%20Bang%20Sue%2C%20Bangkok%2010800", photo: "img/r/seed-max-beef.webp", gRating: 4.0, gCount: 260, gRatingDate: "2026-11-13", lat: 13.8061597, lng: 100.5245247, createdAt: "2026-11-13T02:30:00+07:00", category_tags: ["聚餐"], list: "To Eat" },
       { id: "seed-terra-nihonmachi", since: 3, name: "Terra Nihonmachi", area: "Khlong Toei", cuisine: "日式居酒屋", dishes: "肉豆腐（Niku Tofu）；Hakata Goma Buri", michelin: "無", priceMin: 600, priceMax: 1600, status: "想去", rating: 0, notes: "Sukhumvit 26，Nihonmachi 一樓。推薦菜與人均待補。", maps: "https://www.google.com/maps/search/?api=1&query=Terra%20Nihonmachi%20115%2C%201st%20floor%2C%20room%20no%20101%20Sukhumvit%2026%2C%20Khlong%20Tan%2C%20Khlong%20Toei%2C%20Bangkok%2010110", photo: "img/r/seed-terra-nihonmachi.webp", gRating: 4.4, gCount: 40, gRatingDate: "2026-11-13", lat: 13.7202686, lng: 100.5704997, createdAt: "2026-11-13T02:30:00+07:00", category_tags: [], list: "To Eat" },
       { id: "seed-terra-thonglor", since: 3, name: "Terra Thonglor", area: "Watthana", cuisine: "日式居酒屋", dishes: "Terra Goma Buri；Kaki Nabe（蠔鍋）", michelin: "無", priceMin: 800, priceMax: 1800, status: "想去", rating: 0, notes: "Ekkamai Road。福岡風格居酒屋。推薦菜與人均待補。", maps: "https://www.google.com/maps/search/?api=1&query=Terra%20Thonglor%20111%2F4%20Ekkamai%20Rd%2C%20Khwaeng%20Khlong%20Tan%20Nuea%2C%20Watthana%2C%20Bangkok%2010110", photo: "img/r/seed-terra-thonglor.webp", gRating: 4.7, gCount: 787, gRatingDate: "2026-11-13", lat: 13.7309722, lng: 100.5851555, createdAt: "2026-11-13T02:30:00+07:00", category_tags: [], list: "To Eat" },
@@ -1215,7 +1214,6 @@
       { id: "seed-coda", since: 3, name: "Restaurant Coda Bangkok", area: "Pathum Wan", cuisine: "當代泰菜", dishes: "季節六品海鮮品嚐套餐", michelin: "米其林一星", priceMin: 3490, priceMax: 3490, status: "想去", rating: 0, notes: "Sindhorn Village，Witthayu Road。人均取自六品套餐 ฿3,490++（未含稅與服務費，資料截至 2025-08，2026-07 核對）。須預訂，訂金 ฿1,500 net／人。", maps: "https://www.google.com/maps/search/?api=1&query=Restaurant%20Coda%20Bangkok%20130-132%20Witthayu%20Rd%2C%20Lumphini%2C%20Pathum%20Wan%2C%20Bangkok%2010330", photo: "img/r/seed-coda.webp", gRating: 4.7, gCount: 398, gRatingDate: "2026-11-13", lat: 13.7359882, lng: 100.5460214, createdAt: "2026-11-13T02:30:00+07:00", category_tags: [], list: "To Eat" },
       { id: "seed-baan-tepa", since: 3, name: "Baan Tepa Culinary Space", area: "Bang Kapi", cuisine: "當代泰菜", dishes: "Pla Tod Nam Pla 炸鯧魚配燻魚露；河蝦配 chamuang 與時令水果；Forgotten Cuts 牛肉部位", michelin: "二星", priceMin: 6800, priceMax: 6800, status: "想去", rating: 0, notes: "Ramkhamhaeng Road。人均取自官方七品套餐 ฿6,800++（未含 10% 服務費）。週一、週二公休。", maps: "https://www.google.com/maps/search/?api=1&query=Baan%20Tepa%20Culinary%20Space%20561%20Ramkhamhaeng%20Rd%2C%20Hua%20Mak%2C%20Bang%20Kapi%2C%20Bangkok%2010240", photo: "img/r/seed-baan-tepa.webp", gRating: 4.7, gCount: 454, gRatingDate: "2026-11-13", lat: 13.7608005, lng: 100.6263537, createdAt: "2026-11-13T02:30:00+07:00", category_tags: ["約會"], list: "To Eat" },
       { id: "seed-cross", since: 3, name: "Cross", area: "Yan Nawa", cuisine: "中法精緻料理", dishes: "中式 11 品套餐", michelin: "無", priceMin: 2888, priceMax: 3399, status: "想去", rating: 0, notes: "Bangkok Square，Rama III。人均取自套餐標價 ฿2,888++，含稅服務費約 ฿3,399 net。週一公休，訂位很難搶。", maps: "https://www.google.com/maps/search/?api=1&query=Cross%20762%20%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B9%81%E0%B8%84%E0%B8%A7%E0%B8%A3%E0%B9%8C%202%20Rama%20III%20Rd%2C%20%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%9E%E0%B8%87%E0%B8%9E%E0%B8%B2%E0%B8%87%20Yan%20Nawa%2C%20Bangkok%2010120", photo: "img/r/seed-cross.webp", gRating: 4.8, gCount: 187, gRatingDate: "2026-11-13", lat: 13.6727762, lng: 100.5344718, createdAt: "2026-11-13T02:30:00+07:00", category_tags: ["聚餐"], list: "To Eat" },
-      { id: "seed-lok-toi", since: 3, name: "Lok Toi Hotpot and Gallery", area: "Wang Thonglang", cuisine: "港式火鍋", dishes: "ตับหมูลวกฮ่องกง（港式白灼豬肝）；เอ็นข้อไก่ทอดสูตรฮ่องกง；ซุปหัวกุ้ง（蝦頭湯底）", michelin: "無", priceMin: 1000, priceMax: 1200, status: "想去", rating: 0, notes: "Ramkhamhaeng 43/1。港式火鍋套餐，不是吃到飽自助餐。人均待補。", maps: "https://www.google.com/maps/search/?api=1&query=Lok%20Toi%20Hotpot%20and%20Gallery%20Lok%20Toi%20Hot%20Pot%20%E0%B8%AA%E0%B9%82%E0%B8%A1%E0%B8%AA%E0%B8%A3%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%A1%E0%B8%93%E0%B9%8C%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%81%20Soi%20Ramkhamhaeng%2043%2F1%2C%20Phlabphla%2C%20Wang%20Thonglang%2C%20Bangkok%2010310", photo: "img/r/seed-lok-toi.webp", gRating: 5.0, gCount: 214, gRatingDate: "2026-11-13", lat: 13.7625869, lng: 100.6142004, createdAt: "2026-11-13T02:30:00+07:00", category_tags: ["聚餐"], list: "To Eat" },
       { id: "seed-carnival-bkk", since: 3, name: "The Carnival BKK", area: "Bang Na", cuisine: "地中海／義式", dishes: "Pizza Margherita；Aglio Olio 手工香腸麵；Salmon Steak", michelin: "無", priceMin: 200, priceMax: 1200, status: "想去", rating: 0, notes: "Soi Sophon。地中海度假屋風格，也有精釀啤酒。人均待補。", maps: "https://www.google.com/maps/search/?api=1&query=The%20Carnival%20BKK%20416%20Soi%20Sophon%2C%20Bang%20Na%20Tai%2C%20Bang%20Na%2C%20Bangkok%2010260", photo: "img/r/seed-carnival-bkk.webp", gRating: 4.3, gCount: 259, gRatingDate: "2026-11-13", lat: 13.6780152, lng: 100.601237, createdAt: "2026-11-13T02:30:00+07:00", category_tags: ["早午餐"], list: "To Eat" },
       { id: "seed-saneh-jaan", since: 3, name: "Saneh Jaan", area: "Pathum Wan", cuisine: "精緻泰菜", dishes: "河蝦脆米線；辣椒鹹蛋黃檸檬葉炒鯰魚", michelin: "米其林一星", priceMin: 3200, priceMax: 3600, status: "想去", rating: 0, notes: "Sindhorn Tower，Witthayu Road。人均取自米其林官方文章的五品 ฿3,200++ 與七品 ฿3,600++ 套餐（未含稅與服務費）。", maps: "https://www.google.com/maps/search/?api=1&query=Saneh%20Jaan%20130%20Witthayu%20Rd%2C%20Lumphini%2C%20Pathum%20Wan%2C%20Bangkok%2010330", photo: "img/r/seed-saneh-jaan.webp", gRating: 4.3, gCount: 981, gRatingDate: "2026-11-13", lat: 13.7355537, lng: 100.5457857, createdAt: "2026-11-13T02:30:00+07:00", category_tags: [], list: "To Eat" },
       { id: "seed-hapot", since: 3, name: "蛤HAPOT(หม้อไฟหอยตลับ)", area: "Huai Khwang", cuisine: "", dishes: "", michelin: "無", priceMin: null, priceMax: null, status: "想去", rating: 0, notes: "Ratchada Niwet Road。公開菜單與人均待補。", maps: "https://www.google.com/maps/search/?api=1&query=%E8%9B%A4HAPOT%28%E0%B8%AB%E0%B8%A1%E0%B9%89%E0%B8%AD%E0%B9%84%E0%B8%9F%E0%B8%AB%E0%B8%AD%E0%B8%A2%E0%B8%95%E0%B8%A5%E0%B8%B1%E0%B8%9A%29%20756%20Ratchada%20Niwet%20Road%2C%20Samsen%20Nok%2C%20Huai%20Khwang%2C%20Bangkok%2010310", gRating: 4.9, gCount: 225, gRatingDate: "2026-11-13", lat: 13.7703954, lng: 100.5867037, createdAt: "2026-11-13T02:30:00+07:00" },
@@ -1259,7 +1257,7 @@
       { id: "seed-jaan-by-khun-jim", since: 6, name: "Jaan by Khun Jim（ร้านจาน）", area: "Sathon / Yan Nawa", cuisine: "泰南／潮州菜", dishes: "鮮蝦辣椒醬 (nam phrik khayam kung sot)；辣豬肋排咖哩；椰奶西米露", michelin: "必比登", priceMin: 250, priceMax: 500, status: "推薦", rating: 0, notes: "2026 年新入選必比登，來自董里府的家族用阿嬤留下的老盤子上菜，花園老房子裡吃泰南潮州家常菜，每天 11:00–21:00。", maps: "https://www.google.com/maps/search/?api=1&query=Jaan%20by%20Khun%20Jim%20Soi%20Chan%207%20Bangkok", photo: "img/r/seed-jaan-by-khun-jim.webp", gRating: 4.7, gCount: 373, gRatingDate: "2026-11-22", lat: 13.7056241, lng: 100.53575, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-kolun-h", since: 6, name: "Kolun.h（ขนมจีนไหหลำโกหลุ่น）", area: "Phra Nakhon", cuisine: "中菜／海南米線", dishes: "海南米線（乾／湯）；燉豬肉；脆皮豬", michelin: "必比登", priceMin: 100, priceMax: 250, status: "推薦", rating: 0, notes: "大鞦韆旁營業二十多年的海南米線老店，2026 年首次入選必比登，只收現金、15:00 前收攤、週一休。", maps: "https://www.google.com/maps/search/?api=1&query=Kolun.h%20110%2F1%20Mahannop%20Road%20Phra%20Nakhon%20Bangkok", photo: "img/r/seed-kolun-h.webp", gRating: 4.4, gCount: 936, gRatingDate: "2026-11-22", lat: 13.7535363, lng: 100.4999961, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-noisette", since: 6, name: "Noisette", area: "Yen Akat", cuisine: "法式 bistro", dishes: "64°C 溫泉蛋配 Bayonne 火腿與 Comté (B450)；琴酒醃鱒魚 gravlax (B720)；慢煮鮟鱇魚佐 Armoricaine 醬 (B720)", michelin: "無", status: "推薦", rating: 0, notes: "BK Magazine 2026 年 9 月介紹的新法式 bistro，前 Sühring 外場主管與飯店主廚合開，有單點菜單，週一休。", maps: "https://www.google.com/maps/search/?api=1&query=Noisette%20Galleria%20Yen%20Akat%20Bangkok", photo: "img/r/seed-noisette.webp", gRating: 4.9, gCount: 49, gRatingDate: "2026-11-22", lat: 13.7126017, lng: 100.5449233, createdAt: "2026-11-22T12:00:00+07:00" },
-      { id: "seed-namsu-shan", since: 6, name: "Namsu Shan Izakaya", area: "Phra Khanong / Khlong Toei", cuisine: "撣族菜 × 日式居酒屋", dishes: "Pink Peanut Tofu；雲南香料烤鱸魚；魚露起司蛋糕", michelin: "無", status: "推薦", rating: 0, notes: "BK Top Tables 2026 十大新餐廳之一，撣邦發酵香料風味配日式串燒與大量清酒，每天 17:00 開到凌晨 1 點。", maps: "https://www.google.com/maps/search/?api=1&query=Namsu%20Shan%20Izakaya%206%20Soi%20Sangchai%20Bangkok", photo: "img/r/seed-namsu-shan.webp", gRating: 4.8, gCount: 101, gRatingDate: "2026-11-22", lat: 13.7217613, lng: 100.5783267, createdAt: "2026-11-22T12:00:00+07:00" },
+      { id: "seed-namsu-shan", since: 6, name: "Namsu Shan Izakaya", area: "Phra Khanong / Khlong Toei", cuisine: "撣族菜 × 日式居酒屋", dishes: "Pink Peanut Tofu；雲南香料烤鱸魚；魚露起司蛋糕", michelin: "無", status: "推薦", rating: 0, notes: "BK Top Tables 2026 十大新餐廳之一，撣邦發酵香料風味配日式串燒與大量清酒，每天 17:00 開到凌晨 1 點。", address: "2F, 6 Soi Sangchai, Phra Khanong（Rangoon Tea House 樓上）", maps: "https://maps.app.goo.gl/TpPwWsTFcnpzxavC7", photo: "img/r/seed-namsu-shan.webp", gRating: 4.8, gCount: 101, gRatingDate: "2026-11-22", lat: 13.7217613, lng: 100.5783267, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-kizaru", since: 6, name: "Kizaru", area: "Bang Rak / Surawong", cuisine: "日式居酒屋", dishes: "火焰扇貝 Fire Scallop (B650)；Hamachi 刺身 (B480)；和牛竹筒蒸飯 (B780)", michelin: "無", status: "推薦", rating: 0, notes: "Time Out 2026 年 9 月推薦的新開東京後巷風居酒屋，仙台出身主廚 Shun Sato 掌廚，有少見的生酒，每天 17:30–23:00。", maps: "https://www.google.com/maps/search/?api=1&query=Kizaru%20Montien%20Mall%20Surawong%20Bangkok", photo: "img/r/seed-kizaru.webp", gRating: 4.9, gCount: 100, gRatingDate: "2026-11-22", lat: 13.7301166, lng: 100.5317309, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-sunbi-kkoma", since: 6, name: "Sunbi Kkoma Kimbap", area: "Charoen Krung", cuisine: "韓式街頭小吃", dishes: "迷你紫菜包飯（鮪魚／辣魷魚／炸蝦）；辣炒年糕；拉麵", michelin: "無", status: "推薦", rating: 0, notes: "Time Out 介紹的韓國迷你紫菜包飯店，料多飯少、一口一個，適合在石龍軍路散步時輕鬆吃，11:00–20:00（週日 9 點開）。", maps: "https://www.google.com/maps/search/?api=1&query=Sunbi%20Kkoma%20Kimbap%20Charoen%20Krung%2038%20Bangkok", photo: "img/r/seed-sunbi-kkoma.webp", gRating: 4.9, gCount: 207, gRatingDate: "2026-11-22", lat: 13.7242704, lng: 100.5160195, createdAt: "2026-11-22T12:00:00+07:00" },
       { id: "seed-rabeang-rimnum", since: 7, name: "Rabeang Rimnum（ระเบียงริมน้ำ）", area: "Phra Pradaeng / Song Khanong (Samut Prakan)", cuisine: "泰式河畔", dishes: "แกงส้มไข่ชะอมใส่กุ้ง；ปลากะพงทอดน้ำปลา；ยำถั่วพู", michelin: "無", priceMin: 250, priceMax: 500, status: "推薦", rating: 0, notes: "開業30多年的昭披耶河畔老牌泰菜館，就在普密蓬大橋下看橋景，標榜現煮不加味精，從家裡過去很近。", maps: "https://www.google.com/maps/search/?api=1&query=Rabeang%20Rimnum%20Restaurant%20Phra%20Pradaeng%20Samut%20Prakan", gRating: 4.4, gCount: 1070, gRatingDate: "2026-11-29", lat: 13.6614992, lng: 100.5373875, createdAt: "2026-11-29T12:00:00+07:00", category_tags: ["聚餐","景觀"] },
@@ -1417,7 +1415,22 @@
       return null;
     }
 
+    var RETIRED_SEED_IDS = {
+      "seed-canton-disco": 11,
+      "seed-lok-toi": 11,
+      "seed-xin-bbq": 11
+    };
+
+    function retireSeeds(items, fromSeedVersion) {
+      return (items || []).filter(function (item) {
+        var retiredAt = RETIRED_SEED_IDS[item && item.id];
+        if (retiredAt == null) return true;
+        return fromSeedVersion >= retiredAt;
+      });
+    }
+
     function mergeSeedUpdates(items, fromSeedVersion) {
+      items = retireSeeds(items, fromSeedVersion);
       var have = {};
       items.forEach(function (item) { have[item.id] = true; });
       var seedById = {};
@@ -1430,7 +1443,8 @@
         if (!item.michelin && seed.michelin) patch.michelin = seed.michelin;
         if (item.priceMin == null && seed.priceMin != null) patch.priceMin = seed.priceMin;
         if (item.priceMax == null && seed.priceMax != null) patch.priceMax = seed.priceMax;
-        if (!item.maps && seed.maps) patch.maps = seed.maps;
+        if (seed.maps) patch.maps = String(seed.maps).trim();
+        if (seed.address) patch.address = String(seed.address).trim();
         if (!item.area && seed.area) patch.area = seed.area;
         if (!item.cuisine && seed.cuisine) patch.cuisine = seed.cuisine;
         if (!item.photo && seed.photo) patch.photo = seed.photo;
@@ -1515,6 +1529,7 @@
         status: status,
         rating: rating,
         notes: String(r.notes || "").trim(),
+        address: String(r.address || "").trim(),
         maps: String(r.maps || "").trim(),
         photo: /^img\/r\/[A-Za-z0-9._-]+\.webp$/.test(String(r.photo || "").trim()) ? String(r.photo).trim() : "",
         revisit: r.revisit === true || r.revisit === "true" || r.revisit === 1,
@@ -1616,6 +1631,7 @@
           if ((k === "lat" || k === "lng") && r[k] == null) return;
           if (k === "category_tags" && (!r[k] || !r[k].length)) return;
           if (k === "list" && !r[k]) return;
+          if (k === "address" && !r[k]) return;
           if ((k === "dog_policy" || k === "dog_policy_source") && !r[k]) return;
           out[k] = r[k];
         });
@@ -1684,7 +1700,7 @@
         if (!matchesMichelin(r, f.michelin)) return false;
         if (!withinBudget(r, f.budget)) return false;
         if (f.q) {
-          var hay = [r.name, r.area, r.cuisine, r.dishes, r.notes].join(" ").toLowerCase();
+          var hay = [r.name, r.area, r.cuisine, r.dishes, r.notes, r.address].join(" ").toLowerCase();
           if (hay.indexOf(f.q) === -1) return false;
         }
         return true;
@@ -2059,6 +2075,7 @@
       }
       addRow("料理", item.cuisine);
       addRow("區域", item.area);
+      addRow("地址", item.address);
       addRow("狀態", item.status);
       if (item.rating) addRow("評分", "★★★★★".slice(0, item.rating) + "（" + item.rating + " 分）");
       addRow("Google 評分", googleText);
@@ -2838,6 +2855,7 @@
         createdAt: existing ? existing.createdAt : new Date().toISOString(),
         category_tags: existing ? existing.category_tags : [],
         list: existing ? existing.list : "",
+        address: existing ? existing.address : "",
         dog_policy: existing ? existing.dog_policy : "",
         dog_policy_source: existing ? existing.dog_policy_source : ""
       });
@@ -2898,6 +2916,8 @@
       SEED: SEED,
       loadItems: loadItems,
       mergeSeedUpdates: mergeSeedUpdates,
+      retireSeeds: retireSeeds,
+      RETIRED_SEED_IDS: RETIRED_SEED_IDS,
       unpackStore: unpackStore,
       mapsUrl: mapsUrl,
       isMapsUrl: isMapsUrl,

@@ -2,7 +2,7 @@
 
 Real photos used on seed restaurant cards. Each image was taken from the restaurant's own Wongnai listing (og:image or a gallery photo on that page) after the name and address were checked against the seed. Files live in this folder as `<restaurant-id>.webp` (480px wide WebP).
 
-Three seeds have no verified listing photo and keep the cuisine cover fallback: XIN BBQ (Suan Luang), 蛤HAPOT (Huai Khwang), and SANE (Taling Chan).
+Two seeds have no verified listing photo and keep the cuisine cover fallback: 蛤HAPOT (Huai Khwang), and SANE (Taling Chan).
 
 | Restaurant | Area | File | Source page | Image URL |
 |---|---|---|---|---|
@@ -31,7 +31,6 @@ Three seeds have no verified listing photo and keep the cuisine cover fallback: 
 | Krua Apsorn（Samsen 原店） | Dusit | `seed-krua-apsorn.webp` | https://www.wongnai.com/restaurants/kruaabsorn-wsg | https://img.wongnai.com/p/624x0/2021/09/06/4ba66ee23f314691b909fc0007003ec9.jpg |
 | Krua Boonlert Bangpu（ครัวบุญเลิศ บางปู） | Bang Pu (Samut Prakan) | `seed-krua-boonlert.webp` | https://www.wongnai.com/restaurants/27059eM-%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%9A%E0%B8%B8%E0%B8%8D%E0%B9%80%E0%B8%A5%E0%B8%B4%E0%B8%A8-%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%B9-%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B8%B4%E0%B8%A8-%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88 | https://img.wongnai.com/p/624x0/2014/08/19/bd784ce90fa742df902eaaea20df296e.jpg |
 | La Galette | Watthana | `seed-la-galette.webp` | https://www.wongnai.com/restaurants/3273971AA-%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99-la-galette | https://img.wongnai.com/p/624x0/2025/06/25/4e0732cc4fa24c089d0bba3a335fd7e5.jpg |
-| Lok Toi Hotpot and Gallery | Wang Thonglang | `seed-lok-toi.webp` | https://www.wongnai.com/restaurants/2344089AJ-lok-toi-hotpot-and-gallery | https://img.wongnai.com/p/624x0/2024/06/13/9d1af70edcce490196f83eeaaed06af5.jpg |
 | Mae Thum Padthai Kheng（แม่ถมผัดไทยเข่ง） | Phra Nakhon | `seed-mae-thum.webp` | https://www.wongnai.com/restaurants/925123oA-%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B9%80%E0%B8%82%E0%B9%88%E0%B8%87 | https://img.wongnai.com/p/624x0/2021/05/31/c8d89fc0b2c641f9a2faebc00d54ffd4.jpg |
 | Max Beef | Bang Sue | `seed-max-beef.webp` | https://www.wongnai.com/restaurants/727544Hh-max-beef-butchery-%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%9E | https://img.wongnai.com/p/624x0/2021/05/31/69cac24ebff84b39affc43a9a2e813eb.jpg |
 | Minami at Ari みなみ | Phaya Thai | `seed-minami-ari.webp` | https://www.wongnai.com/restaurants/3141594uR-minami-fnb-minami-at-ari | https://img.wongnai.com/p/624x0/2025/06/07/21bae23956414c1f84cbc98b9145d395.jpg |
@@ -68,7 +67,6 @@ Three seeds have no verified listing photo and keep the cuisine cover fallback: 
 
 | Restaurant | Area | Reason |
 |---|---|---|
-| XIN BBQ | Suan Luang | No verified Wongnai or official listing for XIN BBQ on Phatthanakan 25, Suan Luang. A similarly named Vietnam result (Xin Chao) was rejected. |
 | 蛤HAPOT(หม้อไฟหอยตลับ) | Huai Khwang | No verified listing for 蛤HAPOT (หม้อไฟหอยตลับ) on Ratchada Niwet Road, Huai Khwang. |
 | SANE | Taling Chan | Michelin-listed SANE in Taling Chan has no usable Wongnai or official photo. Nearby similarly named places (Sané Phuthong, Sane Homemade Craft Cuisine) are different restaurants and were rejected. |
 
