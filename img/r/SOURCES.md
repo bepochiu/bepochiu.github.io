@@ -63,6 +63,17 @@ Two seeds have no verified listing photo and keep the cuisine cover fallback: �
 | เซี้ยโภชนา | Lat Phrao | `seed-sia-phochan.webp` | https://www.wongnai.com/restaurants/1331743CJ-%E0%B9%80%E0%B8%8B%E0%B8%B5%E0%B9%8A%E0%B8%A2%E0%B9%82%E0%B8%A0%E0%B8%8A%E0%B8%99%E0%B8%B2 | https://img.wongnai.com/p/624x0/2017/05/04/bdd3eda8f47f4a7f92ea710fb9e00f10.jpg |
 | ไท่ฟง ข้าวต้มเหลา | Bang Na | `seed-taifeng.webp` | https://www.wongnai.com/restaurants/3732949sj-%E0%B9%84%E0%B8%97%E0%B9%88%E0%B8%9F%E0%B8%87-%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%95%E0%B9%89%E0%B8%A1%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B2 | https://img.wongnai.com/p/624x0/2026/04/17/1aca01da8a3d41b7878c79ce95d06244.jpg |
 
+| STOKE Fire & Wine | Thonglor | `seed-stoke-fire-wine.webp` | https://www.wongnai.com/restaurants/3525715iV-stoke-bangkok | https://img.wongnai.com/p/624x0/2025/12/23/45cfa08e3e0d4501a32e02f5a1ef2751.jpg |
+| Playlys | Sathon | `seed-playlys.webp` | https://www.wongnai.com/restaurants/3915993vh-playlys-bangkok | https://img.wongnai.com/p/624x0/2026/09/05/90ffc01c99eb4fcab71c449ec19f50de.jpg |
+| ThaiCoon（ไทยคูณ） | Silom | `seed-thaicoon.webp` | https://www.wongnai.com/restaurants/3672023Ku-thaicoon | https://img.wongnai.com/p/624x0/2026/09/09/184b87e017c642c6ab45de96faf06569.jpg |
+| Reunros (Yan Nawa)（รื่นรส） | Yan Nawa | `seed-reunros-yan-nawa.webp` | https://www.wongnai.com/restaurants/143649AP-%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%99%E0%B8%A3%E0%B8%AA-%E0%B8%A0%E0%B8%B1%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%A3-ruenros-restaurant-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%B2%E0%B8%A1-3-rama3 | https://img.wongnai.com/p/624x0/2026/04/23/a3d5e9dcfd384b31b712771670e880b8.jpg |
+| Here Hai (Ekkamai)（เฮียให้） | Ekkamai | `seed-here-hai-ekkamai.webp` | https://www.wongnai.com/restaurants/348033hT-%E0%B9%80%E0%B8%AE%E0%B8%B5%E0%B8%A2%E0%B9%83%E0%B8%AB%E0%B9%89-here-hai-%E0%B8%80%E0%B8%AD%E0%B8%81%E0%B8%A1%E0%B8%B1%E0%B8%A2-ekkamai | https://img.wongnai.com/p/624x0/2023/06/16/d302ae357dda42ddbd8e95190001b8d0.jpg |
+| Jek Tod（เจ็กทศ ก๋วยเตี๋ยวหมูต้มยำ） | Bang Kho Laem | `seed-jek-tod.webp` | https://www.wongnai.com/restaurants/2694866Le-%E0%B9%80%E0%B8%88%E0%B9%87%E0%B8%81%E0%B8%97%E0%B8%A8-%E0%B8%81%E0%B9%8B%E0%B8%A7%E0%B8%A2%E0%B9%80%E0%B8%95%E0%B8%B5%E0%B9%8B%E0%B8%A2%E0%B8%A7%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%95%E0%B9%89%E0%B8%A1%E0%B8%A2%E0%B8%B3-%E0%B9%81%E0%B8%89%E0%B8%A5%E0%B9%89%E0%B8%A1%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%A3 | https://img.wongnai.com/p/624x0/2024/03/20/a961344f0e2149a0afcd09eb8e07d869.jpg |
+| Tai Yai（ก๋วยเตี๋ยวไทใหญ่） | Bang Na | `seed-tai-yai.webp` | https://taiyai.co.th/ | https://taiyai.co.th/assets/images/og/og-home.jpg |
+| Doodle Izakaya Bangna（ดูเดิล อิซากายะ บางนา） | Bang Phli (Samut Prakan) | `seed-doodle-izakaya-bangna.webp` | https://www.wongnai.com/restaurants/3839608eA-doodle-izakaya-bangna | https://img.wongnai.com/p/624x0/2026/06/20/efc81e7c1e194d25a14eae71613aeb24.jpg |
+| Ounjai Riverside（อุ่นใจ ริเวอร์ไซด์） | Phra Pradaeng / Bang Krachao (Samut Prakan) | `seed-ounjai-riverside.webp` | https://www.wongnai.com/restaurants/583882nF-%E0%B8%AD%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%83%E0%B8%88-%E0%B8%A3%E0%B8%B4%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%84%E0%B8%8B%E0%B8%94%E0%B8%8C-ounjai-riverside | https://img.wongnai.com/p/624x0/2020/06/17/dce31febd3014836ac3de66dbf23ca90.jpg |
+| Auntie Joom's Restaurant (Bang Kachao)（ร้านอาหารเจ๊จุ๋ม สาขาลูก） | Phra Pradaeng / Bang Krachao (Samut Prakan) | `seed-auntie-joom-bang-kachao.webp` | https://www.wongnai.com/restaurants/433836pu-%E0%B9%80%E0%B8%88%E0%B9%8A%E0%B8%88%E0%B8%B8%E0%B9%8B%E0%B8%A1-%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A5%E0%B8%B9%E0%B8%81 | https://img.wongnai.com/p/624x0/2020/03/29/83d804eaed2e49d6af939ccffa64e302.jpg |
+
 ## Skipped (cuisine-cover fallback)
 
 | Restaurant | Area | Reason |
@@ -70,3 +81,20 @@ Two seeds have no verified listing photo and keep the cuisine cover fallback: �
 | 蛤HAPOT(หม้อไฟหอยตลับ) | Huai Khwang | No verified listing for 蛤HAPOT (หม้อไฟหอยตลับ) on Ratchada Niwet Road, Huai Khwang. |
 | SANE | Taling Chan | Michelin-listed SANE in Taling Chan has no usable Wongnai or official photo. Nearby similarly named places (Sané Phuthong, Sane Homemade Craft Cuisine) are different restaurants and were rejected. |
 
+
+## v17 weekly batch (2026-12-13)
+
+| Restaurant | Area | File | Source page | Image URL |
+|---|---|---|---|---|
+| Kokoro Omakase & Hand Roll Bar (Mega Bangna) | Bang Phli (Mega Bangna, Samut Prakan) | `seed-kokoro-omakase-mega-bangna.webp` | https://www.wongnai.com/restaurants/2933038uo-kokoro-omakase-心おまかせ-mega-bangna/photos | https://img.wongnai.com/p/624x0/2025/06/16/216374b6ee7a458f90531379e1883e2c.jpg |
+| Krua Plai Thang (Destination Kitchen)（ครัวปลายทาง） | Phra Samut Chedi (Samut Prakan) | `seed-krua-plai-thang.webp` | https://www.wongnai.com/restaurants/132716Gv-ครัวปลายทาง | https://img.wongnai.com/p/400x0/2014/02/13/d5ffb427fd1545c8ac12345ead619a21.jpg |
+| Lee Kuang Heng Hakka Noodles (Phra Pradaeng)（ลี้กวงเฮง ก๋วยเตี๋ยวแคะ） | Phra Pradaeng (Samut Prakan) | `seed-lee-kuang-heng.webp` | https://www.wongnai.com/restaurants/561473me-ลี้กวงเฮง-ก๋วยเตี๋ยวแคะ-พระประแดง | https://img.wongnai.com/p/400x0/2020/09/09/107dfd301a4e4ec2989eb0a379464837.jpg |
+| Pia Au Pochana（เปียอู๋โภชนา） | Bang Phli (Samut Prakan) | `seed-pia-au-pochana.webp` | https://www.wongnai.com/restaurants/588tW-เปียอู๋โภชนา-pia-au-pochana/photos | https://img.wongnai.com/p/624x0/2026/02/17/13d651f2a0014fc3951f77545fbc1c6c.jpg |
+| Verlan | Sukhumvit 26 / Chapter Market | `seed-verlan.webp` | https://www.wongnai.com/restaurants/2785838ck-verlan-sukhumvit-26 | https://img.wongnai.com/p/624x0/2026/09/08/8544065e4587434686b6b0fc5400f23e.jpg |
+| Cento | Sala Daeng / Silom | `seed-cento.webp` | https://www.wongnai.com/restaurants/2661198SH-cento-bangkok | https://img.wongnai.com/p/624x0/2024/04/06/39164595b70d43068a55f8b4c46675d4.jpg |
+| CALM – Grill, Garden & Guinguette | Phrom Phong | `seed-calm-guinguette.webp` | https://www.wongnai.com/restaurants/2409935gI-calm-grill-garden-guinguette-calm/photos | https://img.wongnai.com/p/624x0/2025/07/13/231b4071ec344678863ceb9b8c55196a.jpg |
+| Yellow Lane Ekkamai | Ekkamai | `seed-yellow-lane-ekkamai.webp` | https://www.bkmagazine.com/food/restaurants/yellow-lane-ekkamai-is-the-one-stop-brunch-spot-this-neighborhood-needed/ | https://www.bkmagazine.com/wp-content/uploads/2026/11/dsc04880-1.jpg |
+| Somsak Pu Ob (Charoen Rat)（สมศักดิ์ปูอบ เจริญรัถ） | Khlong San | `seed-somsak-pu-ob-charoen-rat.webp` | https://www.wongnai.com/restaurants/somsakpuob-crr | https://img.wongnai.com/p/624x0/2017/07/05/e26c781c31e34dedb5b1a088a4ab0270.jpg |
+| Hia Wan Khao Tom Pla（เฮียหวาน ข้าวต้มปลา） | Sathon | `seed-hia-wan-khao-tom-pla.webp` | https://www.wongnai.com/restaurants/hiawankhaotompla | https://img.wongnai.com/p/400x0/2020/07/27/93605f3895084ae8aeeaa8a9a8069d6d.jpg |
+
+Notes: Kokoro and CALM listing cover images were not food photos (a uni crate and the CALM logo), so a gallery photo from the same Wongnai listing was used. Pia Au's listing cover was 150px wide, so a gallery photo was used. Yellow Lane Ekkamai has no Wongnai listing; the photo is from BK Magazine's November 2026 article on that branch. All files are centre-cropped to 480×270 WebP.
