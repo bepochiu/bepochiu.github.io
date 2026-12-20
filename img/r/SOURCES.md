@@ -98,3 +98,20 @@ Two seeds have no verified listing photo and keep the cuisine cover fallback: �
 | Hia Wan Khao Tom Pla（เฮียหวาน ข้าวต้มปลา） | Sathon | `seed-hia-wan-khao-tom-pla.webp` | https://www.wongnai.com/restaurants/hiawankhaotompla | https://img.wongnai.com/p/400x0/2020/07/27/93605f3895084ae8aeeaa8a9a8069d6d.jpg |
 
 Notes: Kokoro and CALM listing cover images were not food photos (a uni crate and the CALM logo), so a gallery photo from the same Wongnai listing was used. Pia Au's listing cover was 150px wide, so a gallery photo was used. Yellow Lane Ekkamai has no Wongnai listing; the photo is from BK Magazine's November 2026 article on that branch. All files are centre-cropped to 480×270 WebP.
+
+## v18 weekly batch (2026-12-20)
+
+| Restaurant | Area | File | Source page | Image URL |
+|---|---|---|---|---|
+| Samlor | Bang Rak | `seed-samlor.webp` | https://www.wongnai.com/restaurants/726400Fy-samlor-เจริญกรุง/photos | https://img.wongnai.com/p/1920x0/2026/09/15/c5457443cdd3425ba8a91806715ab1ed.jpg |
+| ĀMALUR | Sukhumvit 51 | `seed-amalur.webp` | https://www.wongnai.com/restaurants/3963232PA-āmalur/photos | https://img.wongnai.com/p/1920x0/2026/10/27/9d3c87690342400b94f289e44d37fece.jpg |
+| Wah Lok Cantonese Restaurant (Carlton Hotel Bangkok) | Sukhumvit / Asok–Phrom Phong | `seed-wah-lok-carlton.webp` | https://www.wongnai.com/restaurants/626449Rk-wah-lok-cantonese-restaurant/photos | https://img.wongnai.com/p/1920x0/2026/11/08/428c3014391d4759a6db94ef947f461b.jpg |
+| Gen (Soi Sukhumvit 63) | Ekkamai | `seed-gen-ekkamai.webp` | https://www.wongnai.com/restaurants/716473Mz-gen-japanese-charcoal-grill-restaurant-bar-เอกมัย-ekkamai/photos | https://img.wongnai.com/p/1920x0/2026/03/27/4d090460c6d942499da5516ab7b17190.jpg |
+| Guay Jub Mr. Joe (Bang Kho Laem) | Bang Kho Laem | `seed-guay-jub-mr-joe.webp` | https://www.wongnai.com/restaurants/kwaychapmrjoe/photos | https://img.wongnai.com/p/1920x0/2026/09/30/655122b85b2f43b08ec79ffca749c733.jpg |
+| One To Taste Homemade Pasta | Samut Prakan / Samrong Nuea | `seed-one-to-taste-homemade-pasta.webp` | https://www.wongnai.com/restaurants/508006DO-one-to-taste-homemade-pasta-พาสต้าเส้นสด/photos | https://img.wongnai.com/p/1920x0/2026/08/30/0de2cf37fa1b4b4ea8210a6393dce90b.jpg |
+| Meaprakham Stewed Beef & Chicken Noodles (Branch 1, Srinakarin)（เนื้อตุ๋น ไก่ตุ๋น แม่ประคำ สาขา 1） | Samrong Nuea (Srinagarindra, Samut Prakan) | `seed-meaprakham-srinakarin.webp` | https://www.wongnai.com/restaurants/633023OP-เนื้อตุ๋น-แม่ประคำ-สาขา-1 | https://img.wongnai.com/p/1920x0/2020/09/18/7602a4cf68cb43fa96013645190316e7.jpg |
+| Chuleethorn Home & Cuisine（ชุลีธร） | Samut Prakan / Samrong Nuea | `seed-chuleethorn-home-cuisine.webp` | https://creator.kapook.com/view291869.html | https://s359.kapook.com/pagebuilder/ce901b9d-4a08-4079-9562-773c923e2c5c.jpg |
+| Luka Sukhumvit 31 | Phrom Phong | `seed-luka-sukhumvit-31.webp` | https://www.wongnai.com/restaurants/2609247Sj-luka-suk-31-sukhumvit-31/photos | https://img.wongnai.com/p/1920x0/2026/06/01/eaea0cb538db4ec5bb9226e21eec3c91.jpg |
+| Earth House | Thonglor | `seed-earth-house.webp` | https://www.wongnai.com/restaurants/1548858Az-earth-house-restaurant-wine-bar-กรุงเทพมหานคร/photos | https://img.wongnai.com/p/1920x0/2022/04/03/96d5010cff2140f39671b835445e699b.jpg |
+
+Notes: Samlor's listing cover is its logo, so a September 2026 gallery photo of the dining room was used. The first Wongnai search hits for Guay Jub Mr. Joe were duplicate stub listings whose only image was a football betting ad, and the joinpearl/En Primeur hero image is a sushi counter, so the photo comes from the main Wongnai listing "ก๋วยจั๊บมิสเตอร์โจ (Kway Chap Mr.Joe) ถนนจันทน์" (313/7 Chan Rd). Chuleethorn has no Wongnai listing; the photo is from Kapook's article on the restaurant. The ĀMALUR photo is the listing cover of the Sukhumvit 51 listing (not the Thawi Watthana "AMALUR" stub). All files are centre-cropped to 480×270 WebP.
