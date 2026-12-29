@@ -1,0 +1,737 @@
+@font-face{font-family:Mali;src:url(assets/Mali-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Mali;src:url(assets/Mali-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Mali;src:url(assets/Mali-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Mali;src:url(assets/Mali-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+  --ink:#3c2c2a;
+  --ink-soft:#6c5752;
+  --cream:#faf3e4;
+  --cream-edge:#e5d3b5;
+  --gold:#dfb263;
+  --gold-deep:#b8873d;
+  --navy:#131f38;
+  --glass:rgba(17,29,52,0.74);
+  --glass-border:rgba(247,225,186,0.38);
+  --ease-calm:cubic-bezier(0.22,1,0.36,1);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  height:100%;
+  height:-webkit-fill-available;
+  overflow:hidden;
+  background:#0d1629;
+  overscroll-behavior:none;
+  touch-action:manipulation;
+}
+body{
+  margin:0;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:-webkit-fill-available;
+  height:100dvh;
+  min-height:-webkit-fill-available;
+  overflow:hidden;
+  background:#0d1629;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fbf2df;
+  font-family:Mali,"Noto Sans Thai",Tahoma,sans-serif;
+  font-weight:500;
+  text-align:center;
+  overscroll-behavior:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+main{
+  position:relative;
+  width:min(100vw,56.25dvh);
+  max-width:100vw;
+  height:100%;
+  overflow:hidden;
+  background:#15233d;
+  isolation:isolate;
+  --top:max(10px,var(--sat));
+  --bot:max(14px,var(--sab));
+  --road:88%;
+  --center:32%;
+  --char-h:34%;
+  --lit:0;
+}
+@media (min-aspect-ratio: 3/4){
+  main{width:min(100vw,64dvh);box-shadow:0 0 80px rgba(0,0,0,0.55)}
+}
+@supports not (height:100dvh){
+  main{width:min(100vw,56.25vh)}
+}
+
+/* Scene plates — GPU composited only */
+.plate{
+  position:absolute;
+  inset:-3% -5%;
+  background-size:cover;
+  background-position:center bottom;
+  background-repeat:no-repeat;
+  will-change:transform,opacity;
+  transform:translate3d(0,0,0) scale(1.03);
+}
+#scene{z-index:0;animation:ambientDrift 24s ease-in-out infinite alternate}
+#arrival{z-index:1;opacity:0;pointer-events:none}
+@keyframes ambientDrift{
+  0%{transform:translate3d(-0.6%,0,0) scale(1.035)}
+  100%{transform:translate3d(0.6%,-0.5%,0) scale(1.048)}
+}
+
+/* Soft Monument Valley atmospheric light veil */
+#light-veil{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 85% 55% at 50% 18%,rgba(255,235,195,0.12),transparent 70%);
+  opacity:calc(0.55 + var(--lit) * 0.45);
+  transition:opacity 0.5s var(--ease-calm);
+}
+#shade{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,20,40,0.42) 0%,rgba(11,20,40,0) 24%,rgba(11,20,40,0) 76%,rgba(11,20,40,0.34) 100%);
+}
+/* Subtle storybook paper grain to unify art & eliminate synthetic sheen */
+#grain{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  opacity:0.045;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Character & ground contact shadow — small serene figure in big space */
+#shadow{
+  position:absolute;
+  z-index:4;
+  left:var(--center);
+  top:var(--road);
+  width:18%;
+  height:2.2%;
+  transform:translate3d(-50%,-50%,0);
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(16,24,44,0.42) 0%,rgba(16,24,44,0) 72%);
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+#hero-wrap{
+  position:absolute;
+  z-index:5;
+  left:var(--center);
+  top:var(--road);
+  height:var(--char-h);
+  aspect-ratio:540/720;
+  transform:translate3d(-50%,-96%,0);
+  transform-origin:50% 96%;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+#hero{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 10px rgba(15,24,45,0.22));
+  will-change:transform;
+  animation:mintBreath 3.6s ease-in-out infinite;
+}
+#hero-wrap.walking #hero{animation:none}
+@keyframes mintBreath{
+  0%,100%{transform:translate3d(0,0,0) scaleY(1)}
+  50%{transform:translate3d(0,-2px,0) scaleY(1.012)}
+}
+
+canvas#fx{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:6;pointer-events:none;
+}
+section#stage{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:7;
+  font-size:clamp(15px,4.2vw,20px);
+  line-height:1.72;
+}
+
+/* Buttons — understated matte tactile feel, >=48x48 tap targets */
+button{
+  cursor:pointer;
+  touch-action:manipulation;
+  border:none;
+  color:inherit;
+  background:none;
+  font:inherit;
+  min-width:48px;
+  min-height:48px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.16s var(--ease-calm),opacity 0.2s ease;
+}
+button:active{transform:scale(0.96)}
+.veil:active{transform:none}
+button:disabled{opacity:0.45;cursor:default;transform:none}
+
+/* Top bar — utility buttons grouped top-right for easy right-thumb reach */
+nav#topbar{
+  position:absolute;
+  top:calc(var(--top) + 4px);
+  right:calc(max(10px,var(--sar)) + 2px);
+  display:flex;
+  gap:8px;
+  z-index:9;
+}
+nav#topbar button{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:rgba(16,28,52,0.52);
+  border:1px solid rgba(250,235,205,0.28);
+  color:#faecd0;
+  font-size:19px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+nav#topbar button#sound{font-size:15px;letter-spacing:1px}
+
+/* Star progress meter — top-left / center-clear of right buttons */
+#meter{
+  position:absolute;
+  top:calc(var(--top) + 8px);
+  left:calc(max(12px,var(--sal)) + 2px);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(16,28,52,0.56);
+  border:1px solid rgba(250,235,205,0.26);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  font-size:13px;
+  color:#f9e9c8;
+  z-index:8;
+}
+#meter .slots{display:flex;align-items:center;gap:3px}
+#meter .slot{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;will-change:transform,opacity}
+#meter .slot img{width:17px;height:17px;object-fit:contain;display:block}
+#meter .slot i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(250,235,205,0.32)}
+#meter b{font-weight:600;margin-left:3px;font-size:13px;letter-spacing:0.03em}
+
+/* Loading screen */
+#loading{
+  position:absolute;inset:0;z-index:20;
+  background:radial-gradient(ellipse 90% 60% at 50% 28%,#273c63 0%,#121d36 72%,#0c1427 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  padding:calc(var(--top) + 24px) 24px calc(var(--bot) + 24px);
+  transition:opacity 0.48s var(--ease-calm);
+  will-change:opacity;
+}
+#loading.out{opacity:0;pointer-events:none}
+.splash{display:flex;flex-direction:column;align-items:center;gap:10px}
+#splash-star{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(235,186,95,0.38))}
+.splash h1{
+  margin:0;
+  font-family:Georgia,"Noto Serif Thai",Mali,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(30px,8.6vw,40px);
+  line-height:1.18;
+  color:#f9e3b8;
+  letter-spacing:0.01em;
+}
+.splash b{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0.32em;
+  color:rgba(249,227,184,0.82);
+  padding-left:0.32em;
+}
+.prog-wrap{width:min(220px,62%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.prog-track{width:100%;height:4px;border-radius:999px;background:rgba(255,244,220,0.16);overflow:hidden}
+#prog-bar{
+  width:100%;height:100%;
+  background:#e8c074;
+  transform-origin:left center;
+  transform:scaleX(0.04);
+  transition:transform 0.35s var(--ease-calm);
+  will-change:transform;
+}
+#load-label{font-size:14px;color:rgba(250,238,214,0.85)}
+
+/* Positioned elements */
+.at{
+  position:absolute;
+  left:50%;
+  top:var(--y,50%);
+  transform:translate3d(-50%,-50%,0);
+  width:90%;
+  will-change:transform,opacity;
+}
+.intro-head h1{
+  margin:0 0 4px;
+  font-size:clamp(26px,7.5vw,34px);
+  font-weight:700;
+  color:#fae6be;
+  text-shadow:0 2px 14px rgba(10,18,36,0.45);
+}
+.intro-head p{
+  margin:0;
+  font-size:clamp(15px,4.2vw,18px);
+  color:rgba(252,243,225,0.92);
+  text-shadow:0 1px 10px rgba(10,18,36,0.45);
+}
+
+/* Understated pill hint */
+.hint{
+  width:max-content;
+  max-width:calc(100% - 32px);
+  padding:9px 20px;
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:#fbf1dc;
+  font-size:clamp(14px,3.8vw,16px);
+  letter-spacing:0.01em;
+  pointer-events:none;
+}
+.hint-bottom{
+  position:absolute;
+  left:50%;
+  bottom:calc(var(--bot) + 14px);
+  transform:translate3d(-50%,0,0);
+}
+
+/* Primary & plain buttons — matte refined storybook palette, right-aligned where primary */
+.btn-primary{
+  min-height:48px;
+  padding:12px 24px;
+  border-radius:999px;
+  background:#e3b667;
+  color:#34221a;
+  font-weight:700;
+  font-size:clamp(15px,4vw,17px);
+  box-shadow:0 4px 16px rgba(14,22,40,0.28);
+  border:1px solid rgba(255,244,218,0.45);
+}
+.btn-plain{
+  min-height:48px;
+  padding:12px 18px;
+  border-radius:999px;
+  background:rgba(250,242,226,0.14);
+  color:#faecd0;
+  font-weight:600;
+  font-size:clamp(14px,3.7vw,16px);
+  border:1px solid rgba(250,235,205,0.34);
+}
+.paper .btn-plain{
+  background:rgba(60,44,42,0.08);
+  color:var(--ink);
+  border-color:rgba(60,44,42,0.22);
+}
+
+/* Warm minimalist storybook paper card */
+.paper{
+  color:var(--ink);
+  background:var(--cream);
+  border:1.5px solid var(--cream-edge);
+  border-radius:16px;
+  box-shadow:0 18px 46px rgba(8,14,30,0.38),0 2px 6px rgba(8,14,30,0.18);
+  text-shadow:none;
+}
+
+/* Intro envelope — warm cream paper + muted crimson wax seal */
+#env{
+  width:min(216px,56%);
+  aspect-ratio:1.56;
+  background:
+    linear-gradient(31deg,#f7ead0 49.3%,#d6bc93 50%,transparent 50.8%),
+    linear-gradient(-31deg,#efe0c2 49.3%,#cbb087 50%,#faf1de 50.8%);
+  border-radius:10px;
+  box-shadow:0 16px 38px rgba(10,18,38,0.42);
+  border:1px solid rgba(205,176,132,0.65);
+  overflow:visible;
+}
+#env::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#fcf5e6,#ead5b0);
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  border-radius:10px 10px 0 0;
+  transform-origin:top center;
+  transition:transform 0.36s var(--ease-calm);
+}
+#env.open::before{transform:rotateX(175deg)}
+#env::after{
+  content:'✦';
+  position:absolute;
+  top:52%;left:50%;
+  transform:translate3d(-50%,-50%,0);
+  width:42px;height:42px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#f9e2b6;
+  background:#9e423b;
+  border:2px solid #c97d6d;
+  box-shadow:0 3px 10px rgba(62,24,22,0.34);
+  font-size:17px;
+}
+
+/* Opening invite letter */
+.invite{
+  width:min(88%,360px);
+  padding:26px 22px 20px;
+  text-align:left;
+}
+.invite h1{
+  margin:0 0 12px;
+  font-size:clamp(21px,6vw,26px);
+  color:#7d3e38;
+  text-align:center;
+}
+.invite p{margin:0 0 10px;font-size:clamp(14.5px,3.9vw,16.5px);line-height:1.72}
+.invite .sign{margin:12px 0 18px;text-align:right;font-weight:600;color:var(--ink-soft)}
+.cta-row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+/* Collectible star target */
+.star-btn{
+  position:absolute;
+  width:clamp(74px,21vw,94px);
+  height:clamp(74px,21vw,94px);
+  transform:translate3d(-50%,-50%,0);
+  padding:8px;
+  will-change:transform,opacity;
+}
+.star-btn img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 14px rgba(235,180,72,0.55));
+}
+.star-btn.float img{animation:starBob 2.6s ease-in-out infinite}
+.star-btn.guide::after{
+  content:'';
+  position:absolute;
+  inset:2px;
+  border-radius:50%;
+  border:2px solid rgba(255,232,168,0.85);
+  animation:guidePulse 1.5s ease-out infinite;
+  pointer-events:none;
+}
+.star-btn .charge-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:3px solid rgba(255,230,160,0.92);
+  transform:scale(calc(0.85 + var(--charge,0) * 0.35));
+  opacity:var(--charge,0);
+  pointer-events:none;
+}
+@keyframes starBob{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(0,-6px,0) rotate(4deg)}
+}
+@keyframes guidePulse{
+  0%{transform:scale(0.86);opacity:0.85}
+  100%{transform:scale(1.38);opacity:0}
+}
+
+/* Flying star particle */
+.fly-star{
+  position:absolute;
+  width:58px;height:58px;
+  transform:translate3d(-50%,-50%,0);
+  pointer-events:none;
+  z-index:9;
+  will-change:transform,opacity;
+}
+.fly-star img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* Wish blessing veil & card */
+.veil{
+  position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation;
+  background:rgba(10,18,38,0.52);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;
+}
+#card{
+  position:relative;
+  width:min(86%,340px);
+  padding:46px 24px 28px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  will-change:transform,opacity;
+}
+#card .card-star{
+  position:absolute;
+  top:-34px;left:50%;
+  transform:translate3d(-50%,0,0);
+  width:68px;height:68px;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 14px rgba(215,155,55,0.45));
+}
+#card strong{
+  font-size:13px;
+  letter-spacing:0.14em;
+  color:#a86b24;
+  font-weight:700;
+}
+#card em{
+  font-style:normal;
+  font-size:clamp(18px,5.2vw,22px);
+  font-weight:600;
+  line-height:1.68;
+  color:var(--ink);
+}
+
+/* Treasure chest */
+#chest{
+  position:absolute;
+  left:58%;
+  top:74%;
+  width:min(176px,46%);
+  aspect-ratio:1;
+  transform:translate3d(-50%,-50%,0);
+  will-change:transform,opacity;
+}
+#chest img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 12px 24px rgba(10,16,34,0.42));
+}
+#chest .chest-glow{
+  position:absolute;inset:-28%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,228,148,0.72) 0%,rgba(255,210,115,0) 68%);
+  opacity:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+
+/* Final New Year Letter — NEVER clipped, smooth iOS scroll */
+#letter-shell{
+  position:absolute;
+  top:calc(var(--top) + 58px);
+  left:14px;
+  right:14px;
+  bottom:calc(var(--bot) + 14px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+#scroll{
+  width:100%;
+  max-width:420px;
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  padding:24px 20px 34px;
+  text-align:left;
+  will-change:transform,opacity;
+}
+#scroll h1{
+  margin:0 0 14px;
+  font-size:clamp(21px,5.8vw,26px);
+  color:#7d3e38;
+  text-align:center;
+  line-height:1.35;
+}
+#scroll p{
+  margin:0 0 13px;
+  font-size:clamp(14.5px,3.9vw,16.5px);
+  line-height:1.78;
+}
+#scroll .sign{
+  margin:14px 0 4px;
+  text-align:right;
+  font-weight:700;
+  font-size:clamp(15px,4vw,17px);
+  color:var(--ink-soft);
+}
+.letter-footer{
+  width:100%;
+  max-width:420px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  min-height:48px;
+  flex-shrink:0;
+}
+#readMore{
+  margin-right:auto;
+  padding:8px 16px;
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  color:#fbf0d9;
+  font-size:13.5px;
+  pointer-events:none;
+}
+
+/* Secret 8th star on top of letter */
+#extra{
+  position:absolute;
+  right:20px;
+  bottom:calc(var(--bot) + 64px);
+  width:82px;height:82px;
+  padding:6px;
+  z-index:10;
+  will-change:transform,opacity;
+}
+#extra img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 0 18px rgba(255,212,102,0.85));
+  animation:starBob 2s ease-in-out infinite;
+}
+
+/* Secret Bonus Achievement card — scrollable on tiny screens like iPhone SE 375x667 */
+#item{
+  position:absolute;
+  top:calc(var(--top) + 52px);
+  left:14px;
+  right:14px;
+  bottom:calc(var(--bot) + 12px);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  padding:4px 0 8px;
+}
+#relic{
+  width:100%;
+  max-width:380px;
+  padding:18px 18px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  background:rgba(16,28,52,0.82);
+  border:1px solid rgba(246,216,158,0.44);
+  border-radius:18px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 16px 40px rgba(6,11,24,0.48);
+}
+#relic small{font-size:12px;letter-spacing:0.16em;color:#f2cb7e;font-weight:700}
+#relic strong{font-size:14px;letter-spacing:0.1em;color:#fae5b8}
+#relic h1{margin:0;font-size:clamp(22px,6vw,27px);color:#fff6e2;line-height:1.25}
+#relic .tap-cue{font-size:14px;color:#f7d58b;margin-bottom:4px}
+#bobble{
+  position:relative;
+  width:136px;height:136px;
+  margin:4px 0;
+  overflow:visible;
+}
+#bobble span{
+  display:block;
+  width:100%;height:100%;
+  will-change:transform;
+}
+#bobble img.bepo{
+  width:100%;height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,0.42));
+}
+main:not(.ambush) #bobble span{animation:bepoRock 2.2s ease-in-out infinite}
+@keyframes bepoRock{
+  0%,100%{transform:rotate(-8deg) translate3d(-3px,0,0)}
+  50%{transform:rotate(8deg) translate3d(3px,-3px,0)}
+}
+#pow{
+  position:absolute;inset:0;pointer-events:none;
+}
+#pow i{
+  position:absolute;left:50%;top:50%;
+  font-style:normal;font-size:20px;color:#ffe28a;
+  opacity:0;
+  transform:translate3d(-50%,-50%,0);
+  will-change:transform,opacity;
+}
+#relic .row{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  padding:6px 0;
+  border-bottom:1px solid rgba(250,235,205,0.14);
+  font-size:14px;
+  text-align:left;
+}
+#relic .row b{color:rgba(249,227,184,0.78);font-weight:500;flex-shrink:0}
+#relic .row span{color:#fff7e8;font-weight:600;text-align:right}
+#relic .note{margin:6px 0 0;font-size:12.5px;color:rgba(249,227,184,0.76);line-height:1.5}
+
+#choices{
+  width:100%;
+  max-width:380px;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:4px;
+}
+
+/* Ambush state hides surrounding chrome while Bepo face jumps full screen */
+main.ambush #relic > :not(#bobble),
+main.ambush #choices,
+main.ambush #topbar{
+  opacity:0 !important;
+  pointer-events:none;
+}
+main.ambush #relic{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+main.ambush #bobble{z-index:30}
+
+/* Modal */
+.modal-backdrop{
+  position:absolute;inset:0;z-index:40;
+  background:rgba(10,18,38,0.6);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-card{
+  width:min(88%,320px);
+  padding:22px 20px 18px;
+}
+.modal-card p{margin:0 0 18px;font-size:17px;font-weight:600}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px}
+
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){
+  #scene,#hero,.star-btn.float img,main:not(.ambush) #bobble span{animation:none !important}
+}
